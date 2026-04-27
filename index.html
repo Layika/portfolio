@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-primary-container": "#006c71",
+                    "on-background": "#dce3f0",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-primary-fixed": "#002021",
+                    "on-primary-fixed-variant": "#004f53",
+                    "background": "#0d141d",
+                    "secondary": "#d2bbff",
+                    "primary": "#e9feff",
+                    "primary-container": "#00f5ff",
+                    "surface-dim": "#0d141d",
+                    "surface": "#0d141d",
+                    "surface-container-low": "#151c25",
+                    "outline": "#849495",
+                    "on-secondary-fixed": "#25005a",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#303030",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "tertiary": "#fcf9f9",
+                    "primary-fixed-dim": "#00dce5",
+                    "on-surface-variant": "#b9caca",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "tertiary-container": "#e0dddc",
+                    "surface-container": "#192029",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "surface-bright": "#333a44",
+                    "on-secondary": "#3f008e",
+                    "secondary-fixed": "#eaddff",
+                    "surface-container-highest": "#2e353f",
+                    "on-secondary-container": "#c9aeff",
+                    "on-tertiary-container": "#626161",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed": "#1b1b1c",
+                    "surface-tint": "#00dce5",
+                    "secondary-container": "#6001d1",
+                    "inverse-on-surface": "#2a313b",
+                    "surface-container-lowest": "#080f17",
+                    "primary-fixed": "#63f7ff",
+                    "outline-variant": "#3a494a",
+                    "on-surface": "#dce3f0",
+                    "on-error": "#690005",
+                    "inverse-surface": "#dce3f0",
+                    "surface-container-high": "#232a34",
+                    "inverse-primary": "#00696e",
+                    "on-primary": "#003739",
+                    "surface-variant": "#2e353f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "64px",
+                    "xl": "128px",
+                    "xs": "4px",
+                    "md": "32px",
+                    "base": "8px",
+                    "container-max": "1440px",
+                    "sm": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "headline-xl": ["Space Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Space Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                    "headline-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #000000; color: #dce3f0; scroll-behavior: smooth; }
+        .glass-card { background: #111111; backdrop-filter: blur(12px); border: 1px solid #1E1E1E; }
+        .neon-glow:hover { box-shadow: 0 0 40px rgba(0, 245, 255, 0.15); transition: all 0.3s ease-in-out; }
+        .terminal-bg { background: #0A0A0A; }
+        .text-glow { text-shadow: 0 0 10px rgba(0, 245, 255, 0.3); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md selection:bg-primary-container selection:text-on-primary">
+<header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-zinc-800/50 shadow-[0_0_40px_rgba(0,245,255,0.05)]">
+<nav class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto w-full font-['Space_Grotesk'] tracking-tighter">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400" data-icon="terminal">terminal</span>
+<span class="text-2xl font-bold tracking-widest text-white uppercase">CODEX.IO</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-zinc-400 hover:text-white transition-colors" href="#projects">Projects</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#stack">Stack</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#experience">Experience</a>
+<a class="text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1" href="#contact">Contact</a>
+</div>
+<button class="md:hidden text-cyan-400">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-24 px-6 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-cyan-500/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-[100px]"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center max-w-5xl">
+<div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/50 border border-zinc-800 mb-8 animate-pulse">
+<span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#00F5FF]"></span>
+<span class="text-label-caps font-label-caps text-cyan-400">Available for Hire</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-white mb-6">
+                    Full Stack Developer <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Building Scalable</span> Digital Products
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+                    Crafting performance-driven applications with technical precision and luxury minimalism. Expert in Python, Node.js, and Cloud Infrastructure.
+                </p>
+<div class="flex flex-col sm:flex-row items-center gap-6 mb-16">
+<a class="px-8 py-4 bg-primary-container text-on-primary-container font-bold rounded-lg hover:scale-105 transition-transform" href="#projects">
+                        View Projects
+                    </a>
+<a class="px-8 py-4 border border-zinc-800 backdrop-blur-md text-white font-bold rounded-lg hover:bg-white/5 transition-all" href="#contact">
+                        Contact Me
+                    </a>
+</div>
+<div class="flex items-center gap-8 text-zinc-500">
+<a class="hover:text-cyan-400 transition-colors" href="#"><span class="material-symbols-outlined" data-icon="code">code</span></a>
+<a class="hover:text-cyan-400 transition-colors" href="#"><span class="material-symbols-outlined" data-icon="share">share</span></a>
+<a class="hover:text-cyan-400 transition-colors" href="#"><span class="material-symbols-outlined" data-icon="mail">mail</span></a>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-20">
+<span class="material-symbols-outlined text-4xl">expand_more</span>
+</div>
+</section>
+<section class="py-xl px-6 bg-black" id="about">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div class="relative group">
+<div class="absolute -inset-4 bg-gradient-to-tr from-cyan-500/20 to-purple-500/20 rounded-2xl blur-2xl group-hover:blur-3xl transition-all duration-500"></div>
+<img class="relative rounded-2xl border border-zinc-800 grayscale hover:grayscale-0 transition-all duration-700 w-full object-cover aspect-square" data-alt="Modern professional portrait of a software architect with dramatic lighting, deep shadows, and a subtle cyan rim light in a tech studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRP4IFQs5houRpidYBkBZlO24TGUec9T2a-lrWMvDqgQHtqw2-MhcDiPjg8sMSObZQxKC7WYJbYNw9a_hzhFHO4wviQZB3tUjE9eyFDnM12u3L4CvRj4PLIgs7jMKQdAr0pqIu_5Fouo7O1r5lpIABe9Y5JRfg_Oph-C5jRPGo6OwVL6bbz_yAYkFK9dDfJARkMSRZI9mD1ZFMMtHgNOfoepFC8OxUUthcVss-FpndlSfqfH75GOG8tdNz4AhFArymdlfVcYMZp_nP"/>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-8">Obsidian Craft in Code.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed">
+                        I approach development as a high-end, forged product. With over 6 years of experience, I bridge the gap between technical architecture and sophisticated user interfaces.
+                    </p>
+<div class="grid grid-cols-2 gap-8 mt-12">
+<div class="p-6 glass-card rounded-xl">
+<div class="text-headline-md text-cyan-400 font-bold mb-2">6+</div>
+<div class="text-label-caps font-label-caps text-zinc-500 uppercase">Years Experience</div>
+</div>
+<div class="p-6 glass-card rounded-xl">
+<div class="text-headline-md text-purple-400 font-bold mb-2">50+</div>
+<div class="text-label-caps font-label-caps text-zinc-500 uppercase">Products Shipped</div>
+</div>
+<div class="p-6 glass-card rounded-xl">
+<div class="text-headline-md text-white font-bold mb-2">Remote</div>
+<div class="text-label-caps font-label-caps text-zinc-500 uppercase">Global Ready</div>
+</div>
+<div class="p-6 glass-card rounded-xl">
+<div class="text-headline-md text-white font-bold mb-2">Fast</div>
+<div class="text-label-caps font-label-caps text-zinc-500 uppercase">Learner Core</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-xl px-6 terminal-bg" id="stack">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16">
+<span class="text-label-caps font-label-caps text-cyan-400 uppercase tracking-widest">Engineering Stack</span>
+<h2 class="font-headline-lg text-headline-lg text-white mt-4">Skills Matrix.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="p-8 glass-card rounded-2xl neon-glow">
+<span class="material-symbols-outlined text-4xl text-cyan-400 mb-6" data-icon="layers">layers</span>
+<h3 class="font-headline-md text-xl text-white mb-4">Frontend</h3>
+<ul class="space-y-3 text-zinc-400">
+<li>React / Next.js</li>
+<li>TypeScript</li>
+<li>Tailwind CSS</li>
+<li>Three.js / Canvas</li>
+</ul>
+</div>
+<div class="p-8 glass-card rounded-2xl neon-glow">
+<span class="material-symbols-outlined text-4xl text-purple-400 mb-6" data-icon="dns">dns</span>
+<h3 class="font-headline-md text-xl text-white mb-4">Backend</h3>
+<ul class="space-y-3 text-zinc-400">
+<li>Node.js / Go</li>
+<li>GraphQL / REST</li>
+<li>NestJS</li>
+<li>Microservices</li>
+</ul>
+</div>
+<div class="p-8 glass-card rounded-2xl neon-glow">
+<span class="material-symbols-outlined text-4xl text-cyan-400 mb-6" data-icon="database">database</span>
+<h3 class="font-headline-md text-xl text-white mb-4">Databases</h3>
+<ul class="space-y-3 text-zinc-400">
+<li>PostgreSQL</li>
+<li>MongoDB</li>
+<li>Redis</li>
+<li>Supabase</li>
+</ul>
+</div>
+<div class="p-8 glass-card rounded-2xl neon-glow">
+<span class="material-symbols-outlined text-4xl text-purple-400 mb-6" data-icon="cloud">cloud</span>
+<h3 class="font-headline-md text-xl text-white mb-4">DevOps</h3>
+<ul class="space-y-3 text-zinc-400">
+<li>AWS / GCP</li>
+<li>Docker / K8s</li>
+<li>CI/CD Pipelines</li>
+<li>Vercel / Netlify</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="py-xl px-6 bg-black" id="projects">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-16">
+<div>
+<span class="text-label-caps font-label-caps text-cyan-400 uppercase tracking-widest">Portfolio</span>
+<h2 class="font-headline-lg text-headline-lg text-white mt-4">Selected Works.</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="group relative glass-card rounded-3xl overflow-hidden border border-zinc-800 hover:border-cyan-500/50 transition-all duration-500">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Futuristic SaaS dashboard UI with dark theme, glass components, and neon cyan data visualizations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKPZ51zEYKe8QlBLrdjEfjX1mlABaNr36ICjOHag7SW0Q3VDJLmGOme1KIHiIQrpWM11ptdRVXXzSx2Imd4n3_poQFYEGbBj_m4svOfazXyVywQ0JJD5sT_atIsRojn5goxt9uZ3F7IR63zZauAx2HSqAwVFX7g688jGd4fqbyHwucyJfItVKI4Ip0MhtT2Gpa06dIcDYpn0161Joys8WkM_paHudIwxNlL0KR71H_tP3_dE4FwKFanlH8iyHkFWq0zxTAZSgvPUJq"/>
+</div>
+<div class="p-8">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-1 bg-cyan-500/10 text-cyan-400 text-xs rounded">Next.js</span>
+<span class="px-2 py-1 bg-zinc-800 text-zinc-400 text-xs rounded">Stripe</span>
+</div>
+<h3 class="text-2xl font-headline-md text-white mb-2">Alpha SaaS Dashboard</h3>
+<p class="text-zinc-500 mb-6 font-body-md line-clamp-2">Enterprise-grade analytics platform processing 1M+ events daily with real-time reporting.</p>
+<div class="flex items-center gap-4">
+<button class="text-cyan-400 flex items-center gap-2 hover:gap-3 transition-all"><span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span> Live</button>
+<button class="text-zinc-400 hover:text-white transition-colors">Case Study</button>
+</div>
+</div>
+</div>
+<div class="group relative glass-card rounded-3xl overflow-hidden border border-zinc-800 hover:border-purple-500/50 transition-all duration-500">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="High-end luxury e-commerce interface showcasing minimalist product grid with smooth shadows and elegant typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjucXIlgtCNXOXosEkMxkl9u2KYEiplz6IBcvDR8QNbARofzZdq6HLPGMdTFq7xldoCfbWz2lKYtjdkReFxpw50v1bs7WOkHUHf61_GH5fl7EflupYW6-DLQt-Q30owCZ0o40Q_BkqXWfwYzEO3VwhsZ3Z2u4CKFbMAjYx3XnJ9XwJUBq7-v5Xizi2ko83bj8ADWrorOwpTmcG-1q3FkHXu_b3WadR-u0Q2m0Cj_hUDM22U3H37ns53WTqxHMiFd3NzN5P-u32aXvE"/>
+</div>
+<div class="p-8">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-1 bg-purple-500/10 text-purple-400 text-xs rounded">Shopify</span>
+<span class="px-2 py-1 bg-zinc-800 text-zinc-400 text-xs rounded">Headless</span>
+</div>
+<h3 class="text-2xl font-headline-md text-white mb-2">Obsidian Store</h3>
+<p class="text-zinc-500 mb-6 font-body-md line-clamp-2">Custom headless commerce solution with 0.4s load times and motion-designed transitions.</p>
+<div class="flex items-center gap-4">
+<button class="text-cyan-400 flex items-center gap-2 hover:gap-3 transition-all"><span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span> Live</button>
+<button class="text-zinc-400 hover:text-white transition-colors">Case Study</button>
+</div>
+</div>
+</div>
+<div class="group relative glass-card rounded-3xl overflow-hidden border border-zinc-800 hover:border-cyan-500/50 transition-all duration-500">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="AI workspace interface with floating glass cards, dark mode, and glowing neural network connection patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlEB1yJPHrDtYI-VV1eu33-uyr-ST9g-lttE9GkxcKV51xILLsXD9hX7BCBU8R4_r8m7UU0QwiF4nisWtI1PQEEV-T_Rt19vM9cVJ6mHoAH6yV5GUMsSI84P7TmJTUHWuNjScuFguY_gWS4N54wwpfUY16cnsNDX-AyUgVHuJg5urr8DgZb0Huk7ulycukxncEdw8lu8UJj-1mpJeVWMy6flKFFSLPidWJhw7WWFG-oOn8_3kOCWRGm4rHh8RejfDzf0zM7UqY8PB-"/>
+</div>
+<div class="p-8">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-1 bg-cyan-500/10 text-cyan-400 text-xs rounded">OpenAI</span>
+<span class="px-2 py-1 bg-zinc-800 text-zinc-400 text-xs rounded">Python</span>
+</div>
+<h3 class="text-2xl font-headline-md text-white mb-2">Neural Engine AI</h3>
+<p class="text-zinc-500 mb-6 font-body-md line-clamp-2">Workflow automation tool leveraging LLMs for automated code documentation and testing.</p>
+<div class="flex items-center gap-4">
+<button class="text-cyan-400 flex items-center gap-2 hover:gap-3 transition-all"><span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span> Live</button>
+<button class="text-zinc-400 hover:text-white transition-colors">Case Study</button>
+</div>
+</div>
+</div>
+<div class="group relative glass-card rounded-3xl overflow-hidden border border-zinc-800 hover:border-purple-500/50 transition-all duration-500">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Logistics management system with map interface, tracking markers, and dark tech aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4U1HG29SZqYgPHOcsRkqj8qRRnlF5Esi4PnZ2Oe9ibRK9UoPVw8ZN0S63t4UQH5KsyY2np8V8w9GF8pxmUEWEEZEILEDcb1X_XHWuhorzIOt4Pg38fFSvbgz7Jnua8uzSnGgTro-dt9PTLxdCZvKRI1YKfOOVggECW90fUpv8uvQVh_6k1CbUrZZQ5gmR0w--a8pr27jK1hiUxCelQOMfBKo5QxhYojmL2cBafncMos0Eky-e7AdmdlK4CDs67l0JVInFmma2m6eB"/>
+</div>
+<div class="p-8">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-1 bg-purple-500/10 text-purple-400 text-xs rounded">Node.js</span>
+<span class="px-2 py-1 bg-zinc-800 text-zinc-400 text-xs rounded">Google Maps</span>
+</div>
+<h3 class="text-2xl font-headline-md text-white mb-2">Fleet Dynamics</h3>
+<p class="text-zinc-500 mb-6 font-body-md line-clamp-2">Real-time logistics platform for fleet tracking and route optimization across 12 countries.</p>
+<div class="flex items-center gap-4">
+<button class="text-cyan-400 flex items-center gap-2 hover:gap-3 transition-all"><span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span> Live</button>
+<button class="text-zinc-400 hover:text-white transition-colors">Case Study</button>
+</div>
+</div>
+</div>
+<div class="group relative glass-card rounded-3xl overflow-hidden border border-zinc-800 hover:border-cyan-500/50 transition-all duration-500">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="HR management dashboard with employee profile cards, recruitment pipeline, and elegant dark theme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6FY4iAsO9A2zPsxyClXWdWUhKiksGp31gDMM_dtRkxmlya_5fqdw1vN1Sk_S7jPX7zlEhOT6Y3iFZWV08OV-pSPnT9zLQL_fhEyHQcTVxRO-ESc3MtFiB0_-71SHLIgDao-oUah_YvMi3JxIsbJF2sziEFAGCF5YJ1c1Whh0A37HX2CPNHTAPagjZeRH8hofzluKGsshRJu0xbpJwFxuTNP6ETPeRoMAu3n29PfYPbcbuuQTBs6BzW8zaHj6XCz5Jk3URapYEYilE"/>
+</div>
+<div class="p-8">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-1 bg-cyan-500/10 text-cyan-400 text-xs rounded">Redux</span>
+<span class="px-2 py-1 bg-zinc-800 text-zinc-400 text-xs rounded">NestJS</span>
+</div>
+<h3 class="text-2xl font-headline-md text-white mb-2">Talent Flow HR</h3>
+<p class="text-zinc-500 mb-6 font-body-md line-clamp-2">Unified human resource management system for scaling startups and enterprise teams.</p>
+<div class="flex items-center gap-4">
+<button class="text-cyan-400 flex items-center gap-2 hover:gap-3 transition-all"><span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span> Live</button>
+<button class="text-zinc-400 hover:text-white transition-colors">Case Study</button>
+</div>
+</div>
+</div>
+<div class="group relative glass-card rounded-3xl overflow-hidden border border-zinc-800 hover:border-purple-500/50 transition-all duration-500">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Real estate marketplace UI with large high-res property photos and sleek filter sidebar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAS0sogx0ZTkfXDBE-whNOWkOl32WUIldhHfruTTRYjaD2zLq2y13vGzcRpu8UOac3yCcoPbecqosduhAf6c5in2YxqySNXmolQQgdDH7q_Z5H1jrJLxlf2QUsemQFmZo2rRWQ6RGwegKTYeMef3JtkqrM4ppPAPzQEWEEmhqVoamUseMZscztltZZQLG_1R89yPbQ0LjPjYk3Qihdubm73i5ibQoxJhfHxIpypyZwFAGka1Ye0VaJxcEEvcmAIx04KCzBSQxZ3o3Z"/>
+</div>
+<div class="p-8">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-1 bg-purple-500/10 text-purple-400 text-xs rounded">GraphQL</span>
+<span class="px-2 py-1 bg-zinc-800 text-zinc-400 text-xs rounded">PostgreSQL</span>
+</div>
+<h3 class="text-2xl font-headline-md text-white mb-2">Estate Prime</h3>
+<p class="text-zinc-500 mb-6 font-body-md line-clamp-2">Premium real estate marketplace with immersive virtual tours and smart search capabilities.</p>
+<div class="flex items-center gap-4">
+<button class="text-cyan-400 flex items-center gap-2 hover:gap-3 transition-all"><span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span> Live</button>
+<button class="text-zinc-400 hover:text-white transition-colors">Case Study</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-xl px-6 bg-gradient-to-b from-black to-zinc-950">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="font-headline-lg text-headline-lg text-white mb-8">Ready to Build Something Great?</h2>
+<div class="flex flex-wrap justify-center gap-6">
+<button class="px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-cyan-400 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="download">download</span> Download Resume
+                    </button>
+<button class="px-8 py-4 border border-zinc-800 text-white font-bold rounded-lg hover:bg-zinc-900 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span> GitHub Profile
+                    </button>
+<button class="px-8 py-4 border border-zinc-800 text-white font-bold rounded-lg hover:bg-zinc-900 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="call">call</span> Book a Call
+                    </button>
+</div>
+</div>
+</section>
+<section class="py-xl px-6 bg-zinc-950" id="contact">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-8">Get In Touch.</h2>
+<p class="font-body-lg text-on-surface-variant mb-12">I'm currently available for freelance projects and full-time architectural roles. Let's build the future.</p>
+<div class="space-y-8">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-cyan-400">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+<div>
+<div class="text-label-caps font-label-caps text-zinc-500">Email</div>
+<div class="text-white font-bold">hello@codex.io</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-purple-400">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<div class="text-label-caps font-label-caps text-zinc-500">Location</div>
+<div class="text-white font-bold">San Francisco, CA (Global Remote)</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-cyan-400">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div>
+<div class="text-label-caps font-label-caps text-zinc-500">Social</div>
+<div class="text-white font-bold">@codex_engineer</div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-8 lg:p-12 rounded-3xl">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-label-caps font-label-caps text-zinc-500 mb-2 uppercase">Full Name</label>
+<input class="w-full bg-transparent border-0 border-b border-zinc-800 text-white focus:ring-0 focus:border-cyan-400 transition-colors p-3" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block text-label-caps font-label-caps text-zinc-500 mb-2 uppercase">Email Address</label>
+<input class="w-full bg-transparent border-0 border-b border-zinc-800 text-white focus:ring-0 focus:border-cyan-400 transition-colors p-3" placeholder="john@example.com" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-label-caps font-label-caps text-zinc-500 mb-2 uppercase">Project Type</label>
+<select class="w-full bg-transparent border-0 border-b border-zinc-800 text-white focus:ring-0 focus:border-cyan-400 transition-colors p-3">
+<option class="bg-zinc-900">SaaS Development</option>
+<option class="bg-zinc-900">Mobile App</option>
+<option class="bg-zinc-900">Consultancy</option>
+</select>
+</div>
+<div>
+<label class="block text-label-caps font-label-caps text-zinc-500 mb-2 uppercase">Budget Range</label>
+<select class="w-full bg-transparent border-0 border-b border-zinc-800 text-white focus:ring-0 focus:border-cyan-400 transition-colors p-3">
+<option class="bg-zinc-900">$5k - $10k</option>
+<option class="bg-zinc-900">$10k - $25k</option>
+<option class="bg-zinc-900">$25k+</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-caps font-label-caps text-zinc-500 mb-2 uppercase">Message</label>
+<textarea class="w-full bg-transparent border-0 border-b border-zinc-800 text-white focus:ring-0 focus:border-cyan-400 transition-colors p-3" placeholder="Tell me about your project..." rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-primary-container text-on-primary-container font-bold rounded-lg hover:shadow-[0_0_20px_rgba(0,245,255,0.3)] transition-all" type="submit">
+                            Send Message
+                        </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-black w-full border-t border-zinc-900 py-12">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto gap-8">
+<div class="flex flex-col gap-4">
+<span class="text-lg font-bold text-white font-['Space_Grotesk']">CODEX.IO</span>
+<p class="text-zinc-600 font-['Space_Grotesk'] text-xs tracking-widest uppercase">© 2024 Obsidian Craft. Engineered for Performance.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-zinc-600 hover:text-cyan-400 transition-all font-['Space_Grotesk'] text-xs tracking-widest uppercase" href="#">GitHub</a>
+<a class="text-zinc-600 hover:text-cyan-400 transition-all font-['Space_Grotesk'] text-xs tracking-widest uppercase" href="#">LinkedIn</a>
+<a class="text-zinc-600 hover:text-cyan-400 transition-all font-['Space_Grotesk'] text-xs tracking-widest uppercase" href="#">Twitter</a>
+<a class="text-zinc-600 hover:text-cyan-400 transition-all font-['Space_Grotesk'] text-xs tracking-widest uppercase" href="#">Email</a>
+</div>
+</div>
+</footer>
+</body></html>
